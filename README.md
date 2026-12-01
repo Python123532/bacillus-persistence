@@ -2,8 +2,6 @@
 
 The cartridge project assumes that a maintained Bacillus population in the reservoir is needed. This analysis screens that assumption: if published data show that the population persists after a single dose, or that the benefit does not require a maintained level, a cartridge may not be justified.
 
-**Status:** preliminary, school fair version. Results below are exploratory until the regional-fair analysis.
-
 ## Pre-registration
 
 Hypotheses, scope, models and decision rules are in `prereg/`, with 16 dated amendments appended. The dataset was frozen on 2026-11-01 at 02:11 (before any model was fitted to the real data); see the commit history. Changes that are made are explicitly titled to be header-only(as seen with Pasura).
