@@ -82,9 +82,23 @@ Run every command from the repository root (the folder with this README). Each s
 | 9. Quality score and score >= 4 re-run | `python -m src.quality` | `results/quality_scores.csv`, `pooled_high_quality.csv` |
 | 10. PRISMA diagram (after counts are filled in) | `python -m src.prisma` | `figures/prisma.png` |
 
-Tests (synthetic data, no real series): `python -m pytest`
+Tests: `python -m pytest` (synthetic data, plus one check that the validation code reproduces `results/pooled.csv`)
+
+Everything at once: `python run_all.py` (add `--validation` for the post-hoc checks below). Pinned versions are in `requirements.txt`.
 
 Cartridge simulator (opens in the browser): `python -m streamlit run src/simulator.py`
+
+## Post-hoc validation (not part of the pre-registered analysis)
+
+Code is in `src/validation/` and outputs go to `results/validation/` and `figures/validation/`. None of it changes a primary verdict. See `VALIDATION_RESULTS.md`, and the draft Amendments 17-21 in `prereg/`.
+
+| Command | Output |
+|---|---|
+| `python -m src.validation.sensitivity` | method panel, prediction intervals, equivalence curve, margin table, AICc penalty table, Akaike weights, SE floor |
+| `python -m src.validation.simulation` | simulation study (bias, coverage, verdict probabilities) |
+| `python -m src.validation.lod_check` | detection-limit check |
+| `python -m src.validation.holdout` | hold-out, leave-one-study-out, Bf/Af. **Run only after Amendment 19 is dated** |
+| `python -m src.validation.digitize_mc --sd X` | digitizing-error Monte Carlo. **Run only after the re-digitizing check (Amendment 20)** |
 
 ## Limitations
 
